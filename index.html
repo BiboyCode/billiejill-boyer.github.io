@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billiejill Boyer — Marketing Data Analyst</title>
+  <meta name="description" content="Portfolio de Billiejill Boyer, Marketing Data Analyst spécialisée en acquisition digitale, automatisation et data reporting." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:           #FAFAF8;
+      --bg2:          #F2F0EB;
+      --ink:          #2D3142;
+      --ink2:         #5A5E72;
+      --accent:       #7C9070;
+      --accent-light: #EAF0E6;
+      --border:       rgba(45,49,66,0.12);
+      --serif: 'DM Serif Display', Georgia, serif;
+      --sans:  'Inter', system-ui, sans-serif;
+      --radius: 10px;
+      --max: 900px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      z-index: 100;
+      padding: 0 2rem;
+      height: 56px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem; font-weight: 500;
+      color: var(--ink2); text-decoration: none;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 80px 2rem 4rem;
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: var(--serif);
+      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      font-size: 1.08rem; color: var(--ink2);
+      max-width: 540px; margin-bottom: 2.5rem; font-weight: 300;
+    }
+
+    /* ticker */
+    .ticker-wrap {
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 0.55rem 0; margin-bottom: 2.5rem;
+    }
+    .ticker-track {
+      display: flex; white-space: nowrap;
+      animation: ticker 24s linear infinite;
+    }
+    @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-track span {
+      font-size: 0.76rem; font-weight: 500;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--ink2); padding: 0 1.6rem;
+    }
+    .ticker-track span.dot { color: var(--accent); padding: 0 0.2rem; }
+
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.72rem 1.5rem; border-radius: 50px;
+      font-size: 0.9rem; font-weight: 500;
+      text-decoration: none; transition: all 0.2s;
+      cursor: pointer; border: none; font-family: var(--sans);
+    }
+    .btn-primary { background: var(--ink); color: var(--bg); }
+    .btn-primary:hover { background: var(--accent); }
+    .btn-secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTIONS */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: var(--max); margin: 0 auto; }
+    .section-label {
+      font-size: 0.74rem; font-weight: 600;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      line-height: 1.2; margin-bottom: 3rem;
+    }
+
+    /* ABOUT */
+    #about { background: var(--bg2); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start;
+    }
+    .about-text p { color: var(--ink2); margin-bottom: 1rem; font-size: 0.98rem; }
+    .about-text strong { color: var(--ink); font-weight: 600; }
+    .about-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1.4rem; }
+    .pill {
+      background: var(--accent-light); color: var(--accent);
+      font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.04em; padding: 0.3rem 0.85rem; border-radius: 50px;
+    }
+    .about-side h3 {
+      font-family: var(--serif); font-size: 1rem;
+      margin-bottom: 0.6rem; color: var(--ink);
+    }
+    .about-side p { font-size: 0.88rem; color: var(--ink2); margin-bottom: 0.3rem; }
+    .dispo-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #E8F5E9; color: #2E7D32;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 0.38rem 1rem; border-radius: 50px; margin-bottom: 1.8rem;
+    }
+    .dispo-dot {
+      width: 8px; height: 8px; background: #4CAF50;
+      border-radius: 50%; animation: blink 2s infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+    .about-divider { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+
+    /* EXPÉRIENCES */
+    .xp-list { display: flex; flex-direction: column; }
+    .xp-item {
+      display: grid; grid-template-columns: 150px 1fr;
+      gap: 2rem; padding: 2rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .xp-item:first-child { border-top: 1px solid var(--border); }
+    .xp-period {
+      font-size: 0.76rem; font-weight: 600;
+      letter-spacing: 0.05em; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 0.2rem;
+    }
+    .xp-company { font-size: 0.83rem; color: var(--ink2); }
+    .xp-content h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.1rem; }
+    .xp-pole {
+      font-size: 0.74rem; font-weight: 600; color: var(--accent);
+      letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.7rem;
+    }
+    .xp-content ul { list-style: none; display: flex; flex-direction: column; gap: 0.35rem; }
+    .xp-content ul li {
+      font-size: 0.9rem; color: var(--ink2);
+      padding-left: 1rem; position: relative;
+    }
+    .xp-content ul li::before { content: '–'; position: absolute; left: 0; color: var(--accent); }
+    .xp-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.8rem; }
+    .tag {
+      font-size: 0.7rem; font-weight: 500;
+      border: 1px solid var(--border); color: var(--ink2);
+      padding: 0.18rem 0.6rem; border-radius: 4px;
+    }
+
+    /* OUTILS */
+    #tools { background: var(--bg2); }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+    }
+    .tool-cat {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 1.2rem;
+    }
+    .tool-cat-title {
+      font-size: 0.7rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .tool-cat ul { list-style: none; display: flex; flex-direction: column; gap: 0.3rem; }
+    .tool-cat ul li { font-size: 0.86rem; color: var(--ink2); }
+    .tool-cert { font-size: 0.68rem; color: var(--accent); margin-left: 4px; }
+
+    /* PROJETS */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem;
+    }
+    .project-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      overflow: hidden; background: var(--bg);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .project-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(45,49,66,0.07); }
+    .project-thumb {
+      height: 148px; background: var(--bg2);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.5rem; border-bottom: 1px solid var(--border);
+      color: var(--ink2);
+    }
+    .project-thumb svg { opacity: 0.22; }
+    .project-thumb span { font-size: 0.78rem; font-style: italic; opacity: 0.6; }
+    .project-card.coming { border-style: dashed; background: transparent; }
+    .project-card.coming .project-thumb { background: transparent; }
+    .project-body { padding: 1.1rem 1.2rem; }
+    .project-body h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.3rem; color: var(--ink2); font-weight: 400; }
+    .project-body p { font-size: 0.82rem; color: var(--ink2); opacity: 0.7; }
+
+    /* CONTACT */
+    #contact { background: var(--ink); }
+    #contact .section-label { color: var(--accent); }
+    #contact .section-title { color: var(--bg); }
+    .contact-sub { color: rgba(250,250,248,0.6); margin-bottom: 2.2rem; max-width: 460px; font-size: 0.98rem; }
+    .contact-links { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .contact-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.68rem 1.35rem; border-radius: 50px;
+      font-size: 0.88rem; font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid rgba(250,250,248,0.22);
+      color: var(--bg); transition: all 0.2s;
+    }
+    .contact-link:hover { background: var(--accent); border-color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(250,250,248,0.08);
+      text-align: center; padding: 1.4rem;
+      font-size: 0.76rem; color: rgba(250,250,248,0.3);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 680px) {
+      nav { padding: 0 1.2rem; }
+      .nav-links { gap: 1rem; }
+      .nav-links a { font-size: 0.74rem; }
+      section { padding: 3.5rem 1.2rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .xp-item { grid-template-columns: 1fr; gap: 0.4rem; }
+      .xp-meta { display: flex; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="#hero">Billiejill Boyer</a>
+    <ul class="nav-links">
+      <li><a href="#about">Profil</a></li>
+      <li><a href="#xp">Parcours</a></li>
+      <li><a href="#tools">Outils</a></li>
+      <li><a href="#projects">Projets</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-eyebrow">Marketing · Data · Automatisation</div>
+    <h1 class="hero-title">
+      Transformer la donnée<br>
+      en <em>décisions claires.</em>
+    </h1>
+    <p class="hero-sub">
+      Marketing Data Analyst — j'allie analyse, acquisition digitale et automatisation no-code pour piloter des stratégies qui fonctionnent vraiment.
+    </p>
+    <div class="ticker-wrap" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Google Analytics GA4</span><span class="dot">·</span>
+        <span>Power BI</span><span class="dot">·</span>
+        <span>SQL</span><span class="dot">·</span>
+        <span>SEA &amp; Social Ads</span><span class="dot">·</span>
+        <span>Automatisation</span><span class="dot">·</span>
+        <span>Looker Studio</span><span class="dot">·</span>
+        <span>Make · Zapier · n8n</span><span class="dot">·</span>
+        <span>Gestion de projet</span><span class="dot">·</span>
+        <span>No-code</span><span class="dot">·</span>
+        <span>Google Analytics GA4</span><span class="dot">·</span>
+        <span>Power BI</span><span class="dot">·</span>
+        <span>SQL</span><span class="dot">·</span>
+        <span>SEA &amp; Social Ads</span><span class="dot">·</span>
+        <span>Automatisation</span><span class="dot">·</span>
+        <span>Looker Studio</span><span class="dot">·</span>
+        <span>Make · Zapier · n8n</span><span class="dot">·</span>
+        <span>Gestion de projet</span><span class="dot">·</span>
+        <span>No-code</span><span class="dot">·</span>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#contact">Me contacter</a>
+      <a class="btn btn-secondary" href="#xp">Voir mon parcours</a>
+    </div>
+  </section>
+
+  <!-- À PROPOS -->
+  <section id="about">
+    <div class="section-inner">
+      <div class="section-label">À propos</div>
+      <h2 class="section-title">Une approche terrain,<br>ancrée dans la data.</h2>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>Passionnée par <strong>l'automatisation et les outils no-code</strong>, je mets la technologie au service du business et de la relation client. Polyvalente, curieuse et collaborative, j'aime trouver des solutions concrètes pour gagner en efficacité.</p>
+          <p>Mon parcours est atypique — et c'est une force. Après plusieurs années dans le <strong>commerce et le management</strong> chez IKEA, j'ai pivoté vers le <strong>marketing digital et la data</strong>, en construisant ma maîtrise des outils d'analyse, de reporting et d'automatisation directement sur le terrain.</p>
+          <p>Aujourd'hui, je cherche un poste où <strong>data, marketing et automatisation</strong> se rencontrent — dans un environnement humain et stimulant où je peux apporter une vision à 360°.</p>
+          <div class="about-pills">
+            <span class="pill">Rigueur & organisation</span>
+            <span class="pill">Esprit d'analyse</span>
+            <span class="pill">Gestion de projet agile</span>
+            <span class="pill">Créativité</span>
+            <span class="pill">Esprit d'équipe</span>
+          </div>
+        </div>
+        <div class="about-side">
+          <div class="dispo-badge"><span class="dispo-dot"></span> Disponible immédiatement</div>
+          <h3>Je cherche</h3>
+          <p>CDI · CDD · POEI</p>
+          <p>Marketing Data Analyst<br>Cheffe de projet digital<br>Chargée d'acquisition</p>
+          <hr class="about-divider" />
+          <h3>Langues</h3>
+          <p>🇫🇷 Français — natif</p>
+          <p>🇬🇧 Anglais — B2 opérationnel</p>
+          <p>🇪🇸 Espagnol — B1</p>
+          <hr class="about-divider" />
+          <h3>Hobbies</h3>
+          <p>🎭 Improvisation théâtrale</p>
+          <p>⛰️ Sports de montagne</p>
+          <p>🎨 Histoire de l'art</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPÉRIENCES -->
+  <section id="xp">
+    <div class="section-inner">
+      <div class="section-label">Parcours</div>
+      <h2 class="section-title">Des missions concrètes,<br>des résultats mesurables.</h2>
+      <div class="xp-list">
+
+        <div class="xp-item">
+          <div class="xp-meta">
+            <div class="xp-period">2025 · 8 mois</div>
+            <div class="xp-company">Rocket School<br>&amp; École Gustave</div>
+          </div>
+          <div class="xp-content">
+            <h3>Cheffe de projet No-Code</h3>
+            <div class="xp-pole">Pôle Performance</div>
+            <ul>
+              <li>Développement de solutions no-code pour optimiser les processus internes</li>
+              <li>Automatisation des tâches répétitives et rédaction des documentations techniques</li>
+              <li>Conception de workflows automatisés intégrant des agents IA</li>
+              <li>Projet phare : création d'un outil de notation des apprenants conforme aux exigences Qualiopi</li>
+            </ul>
+            <div class="xp-tags">
+              <span class="tag">Make</span><span class="tag">n8n</span><span class="tag">Zapier</span><span class="tag">Agents IA</span><span class="tag">No-code</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="xp-meta">
+            <div class="xp-period">2022 — 2025</div>
+            <div class="xp-company">Rocket School<br>Lyon</div>
+          </div>
+          <div class="xp-content">
+            <h3>Chargée de Marketing Digital</h3>
+            <div class="xp-pole">Pôle Acquisition</div>
+            <ul>
+              <li>Pilotage de campagnes SEA (Google Ads, Social Ads) B2C et B2B</li>
+              <li>Automatisation du funnel marketing — lead generation</li>
+              <li>Stratégie de contenu : SEO, emailing, newsletters, landing pages</li>
+              <li>Création de tableaux de bord KPIs (Airtable, Excel)</li>
+            </ul>
+            <div class="xp-tags">
+              <span class="tag">Google Ads</span><span class="tag">Meta Ads</span><span class="tag">SEO</span><span class="tag">GA4</span><span class="tag">Airtable</span><span class="tag">CRM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="xp-meta">
+            <div class="xp-period">2020 — 2022</div>
+            <div class="xp-company">IKEA Group<br>Lyon</div>
+          </div>
+          <div class="xp-content">
+            <h3>Responsable de service vente</h3>
+            <div class="xp-pole">Pôle Commerce</div>
+            <ul>
+              <li>Management opérationnel d'une équipe de 12 collaborateurs</li>
+              <li>Suivi des performances commerciales via Power BI</li>
+              <li>Déploiement de stratégies marketing locales basées sur l'analyse concurrentielle</li>
+              <li>Optimisation du merchandising et des espaces de vente</li>
+            </ul>
+            <div class="xp-tags">
+              <span class="tag">Power BI</span><span class="tag">Management</span><span class="tag">Stratégie locale</span><span class="tag">Merchandising</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="xp-item">
+          <div class="xp-meta">
+            <div class="xp-period">2016 — 2020</div>
+            <div class="xp-company">IKEA Group<br>Lyon / Grenoble</div>
+          </div>
+          <div class="xp-content">
+            <h3>Conseillère clientèle, Vente</h3>
+            <div class="xp-pole">Pôle Commerce</div>
+            <ul>
+              <li>Conseil client technique, gestion des devis et paramétrage des stocks</li>
+              <li>Déploiement de stratégies marketing pour l'écoulement des stocks</li>
+              <li>Rayon classé <strong>n°1 mondial</strong> sur la performance commerciale pendant plusieurs mois consécutifs</li>
+            </ul>
+            <div class="xp-tags">
+              <span class="tag">Relation client</span><span class="tag">Vente</span><span class="tag">Gestion stocks</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTILS -->
+  <section id="tools">
+    <div class="section-inner">
+      <div class="section-label">Boîte à outils</div>
+      <h2 class="section-title">Les outils que je maîtrise.</h2>
+      <div class="tools-grid">
+        <div class="tool-cat">
+          <div class="tool-cat-title">Données &amp; Reporting</div>
+          <ul>
+            <li>Power BI <span class="tool-cert">· certif. 2025</span></li>
+            <li>Looker Studio</li>
+            <li>SQL / MySQL</li>
+            <li>Google Analytics GA4</li>
+          </ul>
+        </div>
+        <div class="tool-cat">
+          <div class="tool-cat-title">Automatisation &amp; IA</div>
+          <ul>
+            <li>Make</li>
+            <li>Zapier</li>
+            <li>n8n</li>
+            <li>LLM avancé (Claude, Gemini)</li>
+          </ul>
+        </div>
+        <div class="tool-cat">
+          <div class="tool-cat-title">Bureautique &amp; Orga</div>
+          <ul>
+            <li>Excel / Google Sheets avancé</li>
+            <li>Airtable</li>
+            <li>Suite Office</li>
+            <li>Google Workspace</li>
+          </ul>
+        </div>
+        <div class="tool-cat">
+          <div class="tool-cat-title">CRM &amp; Relation client</div>
+          <ul>
+            <li>HubSpot</li>
+            <li>Zoho CRM</li>
+            <li>Airtable</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projects">
+    <div class="section-inner">
+      <div class="section-label">Projets</div>
+      <h2 class="section-title">Ce sur quoi je travaille.</h2>
+      <div class="projects-grid">
+        <div class="project-card coming">
+          <div class="project-thumb">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span>Projet à venir</span>
+          </div>
+          <div class="project-body">
+            <h3>Dashboard KPIs marketing</h3>
+            <p>Reporting et visualisation de données — bientôt disponible.</p>
+          </div>
+        </div>
+        <div class="project-card coming">
+          <div class="project-thumb">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/><path d="M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+            <span>Projet à venir</span>
+          </div>
+          <div class="project-body">
+            <h3>Workflow d'automatisation</h3>
+            <p>Cas d'usage no-code / automatisation — bientôt disponible.</p>
+          </div>
+        </div>
+        <div class="project-card coming">
+          <div class="project-thumb">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span>Projet à venir</span>
+          </div>
+          <div class="project-body">
+            <h3>Analyse de campagne SEA</h3>
+            <p>Stratégie d'acquisition et résultats — bientôt disponible.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-inner">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Travaillons ensemble.</h2>
+      <p class="contact-sub">Ouverte à toute opportunité CDI, CDD ou via dispositif POEI. N'hésitez pas à me contacter directement.</p>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:votre@email.com">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          votre@email.com
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/votre-profil" target="_blank" rel="noopener">
+          <svg width="15" height="15" fill="currentColor" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          LinkedIn
+        </a>
+        <a class="contact-link" href="/cv-billiejill-boyer.pdf" download>
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Télécharger mon CV
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2025 Billiejill Boyer · billiejill-boyer.com</footer>
+
+</body>
+</html>
